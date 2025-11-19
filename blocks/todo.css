@@ -7,21 +7,32 @@
   gap: 20px;
 }
 
+
 .todo__label {
   display: flex;
   gap: 12px;
 }
+
+
 
 .todo__completed {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   flex-shrink: 0;
+
   width: 24px;
   height: 24px;
+
   border: 1px solid #181818;
   border-radius: 4px;
+
   cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.todo__completed:hover {
+  opacity: 0.7;
 }
 
 .todo__completed:checked {
@@ -30,13 +41,15 @@
   background-image: url(../images/checkbox.svg);
 }
 
+
+
 .todo__name {
   font-weight: 500;
   color: #181818;
   font-size: 20px;
   line-height: 1.2;
 
-  /* Truncate text with ellipses, maximum of two rows. */
+  
   text-overflow: ellipsis;
   overflow: hidden;
   display: -webkit-box;
@@ -52,6 +65,8 @@
   flex-shrink: 0;
 }
 
+
+
 .todo__buttons {
   margin: 0;
   padding: 0;
@@ -63,16 +78,28 @@
   border: none;
   padding: 0;
   background-color: transparent;
+
   font-size: 16px;
   line-height: 1.2;
   font-weight: 500;
   color: #f44;
+
   cursor: pointer;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
+
+
+.todo__delete-btn:hover {
+  opacity: 0.7;
+  color: #d00; 
+}
+
 
 .todo__delete-btn::before {
   content: "Delete";
 }
+
+
 
 @media screen and (max-width: 630px) {
   .todo__label {
@@ -99,11 +126,20 @@
 
   .todo__delete-btn {
     background-image: url(../images/delete-icon.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+
     width: 24px;
     height: 24px;
   }
 
+
   .todo__delete-btn::before {
     content: "";
+  }
+
+  
+  .todo__delete-btn:hover {
+    opacity: 0.7;
   }
 }

@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Simple ToDo App</title>
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="./pages/index.css" />
   </head>
 
@@ -13,10 +15,12 @@
         <header class="header">
           <h1 class="header__title">The Simple ToDo App</h1>
           <p class="header__banner">Do these things</p>
+
           <button class="button button_action_add header__button">
             + Add Todo
           </button>
 
+          <!-- Add Todo Popup -->
           <div class="popup" id="add-todo-popup">
             <div class="popup__content">
               <h3 class="popup__title">Add new ToDo</h3>
@@ -79,8 +83,8 @@
             <ul class="todos__list">
               <template id="todo-template">
                 <li class="todo">
-                  <label class="todo__label" for="">
-                    <input class="todo__completed" id="" type="checkbox" />
+                  <label class="todo__label">
+                    <input class="todo__completed" type="checkbox" />
                     <span class="todo__name"></span>
                     <span class="todo__date"></span>
                   </label>
@@ -94,13 +98,11 @@
               </template>
             </ul>
           </section>
-
-          <!-- Load refactored JavaScript as ES modules -->
-          <script src="./pages/index.js" type="module"></script>
-
-          <!-- Removed legacy validate.js script -->
         </main>
       </div>
     </div>
+
+    <!-- Correct script placement -->
+    <script type="module" src="./pages/index.js"></script>
   </body>
 </html>

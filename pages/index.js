@@ -1,5 +1,6 @@
-import FormValidator from "./components/FormValidator.js";
-import Todo from "./components/Todo.js";
+import FormValidator from "../components/FormValidator.js";
+import Todo from "../components/Todo.js";
+
 
 const initialTodos = [
   {
@@ -38,7 +39,7 @@ const addTodoPopup = document.querySelector("#add-todo-popup");
 const addTodoForm = addTodoPopup.querySelector(".popup__form");
 const addTodoCloseBtn = addTodoPopup.querySelector(".popup__close");
 const todosList = document.querySelector(".todos__list");
-const todoTemplate = document.querySelector("#todo-template");
+const todoTemplateSelector = "#todo-template";
 
 
 const openModal = (modal) => modal.classList.add("popup_visible");
@@ -46,7 +47,8 @@ const closeModal = (modal) => modal.classList.remove("popup_visible");
 
 
 function renderTodo(todoData) {
-  const todo = new Todo(todoData, todoTemplate);
+
+  const todo = new Todo(todoData, todoTemplateSelector);
   const todoEl = todo.getView();
   todosList.append(todoEl);
 }
@@ -57,8 +59,8 @@ addTodoValidator.enableValidation();
 
 
 addTodoButton.addEventListener("click", () => {
-  addTodoForm.reset();     
-  addTodoValidator.resetValidation(); 
+  addTodoForm.reset();
+  addTodoValidator.resetValidation();
   openModal(addTodoPopup);
 });
 
@@ -67,17 +69,28 @@ addTodoCloseBtn.addEventListener("click", () => {
 });
 
 
+addTodoPopup.addEventListener("mousedown", (evt) => {
+  if (evt.target === addTodoPopup) closeModal(addTodoPopup);
+});
+
+
 addTodoForm.addEventListener("submit", (evt) => {
   evt.preventDefault();
 
-  const name = evt.target.name.value;
+  const name = evt.target.name.value.trim();
   const dateInput = evt.target.date.value;
 
-  const date = new Date(dateInput);
-  date.setMinutes(date.getMinutes() + date.getTimezoneOffset());
-
   
-  const id = crypto.randomUUID();
+  let date = "";
+  if (dateInput) {
+    date = new Date(dateInput);
+    date.setMinutes(date.getMinutes() + date.getTimezoneOffset());
+  }
+
+
+  const id = (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
   const newTodo = {
     id,
@@ -86,9 +99,9 @@ addTodoForm.addEventListener("submit", (evt) => {
     completed: false,
   };
 
+ 
   renderTodo(newTodo);
-
-  addTodoValidator.resetValidation(); // clear form state
+  addTodoValidator.resetValidation();
   closeModal(addTodoPopup);
 });
 

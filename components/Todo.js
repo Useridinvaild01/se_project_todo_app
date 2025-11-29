@@ -7,12 +7,23 @@ export default class Todo {
   }
 
   _getTemplate() {
-    const template = document
+    return document
       .querySelector(this._templateSelector)
       .content.querySelector(".todo")
       .cloneNode(true);
+  }
 
-    return template;
+ 
+  _formatDate(date) {
+    if (!date) return ""; // empty if optional date not provided
+
+    const d = new Date(date);
+
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    const year = d.getFullYear();
+
+    return `${month}/${day}/${year}`;
   }
 
   _setEventListeners() {
@@ -36,18 +47,15 @@ export default class Todo {
     this._checkbox = this._element.querySelector(".todo__completed");
     this._deleteBtn = this._element.querySelector(".todo__delete-btn");
 
-   
-    this._nameElement.textContent = this._name;
-    this._dateElement.textContent = this._date;
-
     
+    this._nameElement.textContent = this._name;
+    this._dateElement.textContent = this._formatDate(this._date);
+
+   
     const checkboxId = `todo-checkbox-${this._id}`;
     this._checkbox.id = checkboxId;
+    this._element.querySelector(".todo__label").setAttribute("for", checkboxId);
 
-    const label = this._element.querySelector(".todo__label");
-    label.setAttribute("for", checkboxId);
-
-    
     this._setEventListeners();
 
     return this._element;

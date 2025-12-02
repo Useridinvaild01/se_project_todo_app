@@ -1,13 +1,14 @@
 import FormValidator from "../components/FormValidator.js";
 import Todo from "../components/Todo.js";
-import { initialTodos, validationConfig, todoTemplateSelector } from "../utils/constants.js";
+import {
+  initialTodos,
+  validationConfig,
+  todoTemplateSelector,
+} from "./constants.js";
 
 const addTodoButton = document.querySelector(".button_action_add");
 const addTodoPopup = document.querySelector("#add-todo-popup");
-
-
 const addTodoForm = document.forms["add-todo-form"];
-
 const addTodoCloseBtn = addTodoPopup.querySelector(".popup__close");
 const todosList = document.querySelector(".todos__list");
 
@@ -23,6 +24,7 @@ function renderTodo(todoData) {
 const addTodoValidator = new FormValidator(validationConfig, addTodoForm);
 addTodoValidator.enableValidation();
 
+
 addTodoButton.addEventListener("click", () => {
   openModal(addTodoPopup);
 });
@@ -37,7 +39,6 @@ addTodoPopup.addEventListener("mousedown", (evt) => {
   if (evt.target === addTodoPopup) closeModal(addTodoPopup);
 });
 
-
 addTodoForm.addEventListener("submit", (evt) => {
   evt.preventDefault();
 
@@ -50,9 +51,10 @@ addTodoForm.addEventListener("submit", (evt) => {
     date.setMinutes(date.getMinutes() + date.getTimezoneOffset());
   }
 
-  const id = (typeof crypto !== "undefined" && crypto.randomUUID)
-    ? crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  const id =
+    typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
   const newTodo = {
     id,
@@ -63,10 +65,8 @@ addTodoForm.addEventListener("submit", (evt) => {
 
   renderTodo(newTodo);
 
-  
-  addTodoForm.reset();
   addTodoValidator.resetValidation();
-
+  addTodoForm.reset();
   closeModal(addTodoPopup);
 });
 

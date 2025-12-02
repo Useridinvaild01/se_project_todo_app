@@ -13,24 +13,23 @@ export default class Todo {
       .cloneNode(true);
   }
 
- 
   _formatDate(date) {
-    if (!date) return ""; // empty if optional date not provided
-
+    if (!date) return "";
     const d = new Date(date);
-
-    const month = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    const year = d.getFullYear();
-
-    return `${month}/${day}/${year}`;
+    return d.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
   }
 
   _setEventListeners() {
     this._checkbox.addEventListener("change", () => {
-      this._checkbox.checked
-        ? this._element.classList.add("todo_completed")
-        : this._element.classList.remove("todo_completed");
+      if (this._checkbox.checked) {
+        this._element.classList.add("todo_completed");
+      } else {
+        this._element.classList.remove("todo_completed");
+      }
     });
 
     this._deleteBtn.addEventListener("click", () => {
@@ -47,17 +46,15 @@ export default class Todo {
     this._checkbox = this._element.querySelector(".todo__completed");
     this._deleteBtn = this._element.querySelector(".todo__delete-btn");
 
-    
     this._nameElement.textContent = this._name;
     this._dateElement.textContent = this._formatDate(this._date);
 
-   
+    
     const checkboxId = `todo-checkbox-${this._id}`;
     this._checkbox.id = checkboxId;
     this._element.querySelector(".todo__label").setAttribute("for", checkboxId);
 
     this._setEventListeners();
-
     return this._element;
   }
 }

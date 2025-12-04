@@ -4,7 +4,8 @@ import {
   initialTodos,
   validationConfig,
   todoTemplateSelector,
-} from "./constants.js";
+} from "../utils/constants.js";
+
 
 const addTodoButton = document.querySelector(".button_action_add");
 const addTodoPopup = document.querySelector("#add-todo-popup");
@@ -12,14 +13,17 @@ const addTodoForm = document.forms["add-todo-form"];
 const addTodoCloseBtn = addTodoPopup.querySelector(".popup__close");
 const todosList = document.querySelector(".todos__list");
 
+
 const openModal = (modal) => modal.classList.add("popup_visible");
 const closeModal = (modal) => modal.classList.remove("popup_visible");
+
 
 function renderTodo(todoData) {
   const todo = new Todo(todoData, todoTemplateSelector);
   const todoEl = todo.getView();
   todosList.append(todoEl);
 }
+
 
 const addTodoValidator = new FormValidator(validationConfig, addTodoForm);
 addTodoValidator.enableValidation();
@@ -38,6 +42,7 @@ addTodoCloseBtn.addEventListener("click", () => {
 addTodoPopup.addEventListener("mousedown", (evt) => {
   if (evt.target === addTodoPopup) closeModal(addTodoPopup);
 });
+
 
 addTodoForm.addEventListener("submit", (evt) => {
   evt.preventDefault();

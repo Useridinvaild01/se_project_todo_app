@@ -3,6 +3,10 @@ export default class Todo {
     this._name = data.name;
     this._date = data.date;
     this._id = data.id;
+
+   
+    this._checked = data.completed;
+
     this._templateSelector = templateSelector;
   }
 
@@ -48,6 +52,14 @@ export default class Todo {
 
     this._nameElement.textContent = this._name;
     this._dateElement.textContent = this._formatDate(this._date);
+
+    
+    this._checkbox.checked = this._checked;
+
+  
+    if (this._checked) {
+      this._element.classList.add("todo_completed");
+    }
 
     
     const checkboxId = `todo-checkbox-${this._id}`;

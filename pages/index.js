@@ -1,5 +1,9 @@
 import FormValidator from "../components/FormValidator.js";
 import Todo from "../components/Todo.js";
+import Section from "../components/Section.js";
+import PopupWithForm from "../components/PopupWithForm.js";
+import TodoCounter from "../components/TodoCounter.js";
+
 import {
   initialTodos,
   validationConfig,
@@ -8,74 +12,87 @@ import {
 
 
 const addTodoButton = document.querySelector(".button_action_add");
-const addTodoPopup = document.querySelector("#add-todo-popup");
-const addTodoForm = document.forms["add-todo-form"];
-const addTodoCloseBtn = addTodoPopup.querySelector(".popup__close");
-const todosList = document.querySelector(".todos__list");
 
 
-const openModal = (modal) => modal.classList.add("popup_visible");
-const closeModal = (modal) => modal.classList.remove("popup_visible");
+const todoCounter = new TodoCounter(initialTodos, ".todos__counter");
+
+function renderTodo(item) {
+  const todo = new Todo(item, todoTemplateSelector);
+
+  const todoElement = todo.getView();
 
 
-function renderTodo(todoData) {
-  const todo = new Todo(todoData, todoTemplateSelector);
-  const todoEl = todo.getView();
-  todosList.append(todoEl);
+  todoElement
+    .querySelector(".todo__completed")
+    .addEventListener("change", (evt) => {
+      todoCounter.updateCompleted(evt.target.checked);
+    });
+
+ 
+  todoElement
+    .querySelector(".todo__delete-btn")
+    .addEventListener("click", () => {
+      if (
+        todoElement
+          .querySelector(".todo__completed")
+          .checked
+      ) {
+        todoCounter.updateCompleted(false);
+      }
+      todoCounter.updateTotal(false);
+    });
+
+  
+  todoListSection.addItem(todoElement);
 }
 
 
+const todoListSection = new Section({
+  items: initialTodos,
+  renderer: renderTodo,
+  containerSelector: ".todos__list",
+});
+
+
+todoListSection.renderItems();
+
+
+const addTodoForm = document.forms["add-todo-form"];
 const addTodoValidator = new FormValidator(validationConfig, addTodoForm);
 addTodoValidator.enableValidation();
 
-
-addTodoButton.addEventListener("click", () => {
-  openModal(addTodoPopup);
-});
-
-
-addTodoCloseBtn.addEventListener("click", () => {
-  closeModal(addTodoPopup);
-});
-
-
-addTodoPopup.addEventListener("mousedown", (evt) => {
-  if (evt.target === addTodoPopup) closeModal(addTodoPopup);
-});
-
-
-addTodoForm.addEventListener("submit", (evt) => {
-  evt.preventDefault();
-
-  const name = evt.target.name.value.trim();
-  const dateInput = evt.target.date.value;
-
+const addTodoPopup = new PopupWithForm("#add-todo-popup", (formData) => {
+  const dateInput = formData.date;
   let date = "";
+
   if (dateInput) {
     date = new Date(dateInput);
     date.setMinutes(date.getMinutes() + date.getTimezoneOffset());
   }
 
-  const id =
-    typeof crypto !== "undefined" && crypto.randomUUID
-      ? crypto.randomUUID()
-      : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-
   const newTodo = {
-    id,
-    name,
+    id:
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+    name: formData.name.trim(),
     date,
     completed: false,
   };
 
+  
   renderTodo(newTodo);
 
-  addTodoValidator.resetValidation();
-  addTodoForm.reset();
-  closeModal(addTodoPopup);
+  
+  todoCounter.updateTotal(true);
+
+  addTodoPopup.close();
 });
 
 
-initialTodos.forEach((item) => {
-  renderTodo(item);
+addTodoPopup.setEventListeners();
+
+
+addTodoButton.addEventListener("click", () => {
+  addTodoPopup.open();
 });

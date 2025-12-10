@@ -7,7 +7,7 @@ export default class Todo {
    
     this._checked = data.completed;
 
-    this._templateSelector = templateSelector;
+    this._templateSelector = templateSelector;c
   }
 
   _getTemplate() {

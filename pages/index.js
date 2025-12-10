@@ -10,41 +10,10 @@ import {
   todoTemplateSelector,
 } from "../utils/constants.js";
 
-
 const addTodoButton = document.querySelector(".button_action_add");
-
 
 const todoCounter = new TodoCounter(initialTodos, ".todos__counter");
 
-function renderTodo(item) {
-  const todo = new Todo(item, todoTemplateSelector);
-
-  const todoElement = todo.getView();
-
-
-  todoElement
-    .querySelector(".todo__completed")
-    .addEventListener("change", (evt) => {
-      todoCounter.updateCompleted(evt.target.checked);
-    });
-
- 
-  todoElement
-    .querySelector(".todo__delete-btn")
-    .addEventListener("click", () => {
-      if (
-        todoElement
-          .querySelector(".todo__completed")
-          .checked
-      ) {
-        todoCounter.updateCompleted(false);
-      }
-      todoCounter.updateTotal(false);
-    });
-
-  
-  todoListSection.addItem(todoElement);
-}
 
 
 const todoListSection = new Section({
@@ -54,8 +23,29 @@ const todoListSection = new Section({
 });
 
 
-todoListSection.renderItems();
+function renderTodo(item) {
+  const todo = new Todo(item, todoTemplateSelector);
+  const todoElement = todo.getView();
 
+  todoElement
+    .querySelector(".todo__completed")
+    .addEventListener("change", (evt) => {
+      todoCounter.updateCompleted(evt.target.checked);
+    });
+
+  todoElement
+    .querySelector(".todo__delete-btn")
+    .addEventListener("click", () => {
+      if (todoElement.querySelector(".todo__completed").checked) {
+        todoCounter.updateCompleted(false);
+      }
+      todoCounter.updateTotal(false);
+    });
+
+  todoListSection.addItem(todoElement);
+}
+
+todoListSection.renderItems();
 
 const addTodoForm = document.forms["add-todo-form"];
 const addTodoValidator = new FormValidator(validationConfig, addTodoForm);
@@ -80,18 +70,12 @@ const addTodoPopup = new PopupWithForm("#add-todo-popup", (formData) => {
     completed: false,
   };
 
-  
   renderTodo(newTodo);
-
-  
   todoCounter.updateTotal(true);
-
   addTodoPopup.close();
 });
 
-
 addTodoPopup.setEventListeners();
-
 
 addTodoButton.addEventListener("click", () => {
   addTodoPopup.open();

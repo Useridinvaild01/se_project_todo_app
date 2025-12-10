@@ -12,16 +12,7 @@ import {
 
 const addTodoButton = document.querySelector(".button_action_add");
 
-const todoCounter = new TodoCounter(initialTodos, ".todos__counter");
-
-
-
-const todoListSection = new Section({
-  items: initialTodos,
-  renderer: renderTodo,
-  containerSelector: ".todos__list",
-});
-
+const todoCounter = new TodoCounter(initialTodos, ".counter__text");
 
 function renderTodo(item) {
   const todo = new Todo(item, todoTemplateSelector);
@@ -36,14 +27,23 @@ function renderTodo(item) {
   todoElement
     .querySelector(".todo__delete-btn")
     .addEventListener("click", () => {
-      if (todoElement.querySelector(".todo__completed").checked) {
+      const isCompleted = todoElement.querySelector(".todo__completed").checked;
+
+      if (isCompleted) {
         todoCounter.updateCompleted(false);
       }
+
       todoCounter.updateTotal(false);
     });
 
   todoListSection.addItem(todoElement);
 }
+
+const todoListSection = new Section({
+  items: initialTodos,
+  renderer: renderTodo,
+  containerSelector: ".todos__list",
+});
 
 todoListSection.renderItems();
 
@@ -71,7 +71,9 @@ const addTodoPopup = new PopupWithForm("#add-todo-popup", (formData) => {
   };
 
   renderTodo(newTodo);
+
   todoCounter.updateTotal(true);
+
   addTodoPopup.close();
 });
 

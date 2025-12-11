@@ -14,30 +14,20 @@ const addTodoButton = document.querySelector(".button_action_add");
 
 const todoCounter = new TodoCounter(initialTodos, ".counter__text");
 
+
 function renderTodo(item) {
   const todo = new Todo(item, todoTemplateSelector);
   const todoElement = todo.getView();
 
-  todoElement
-    .querySelector(".todo__completed")
-    .addEventListener("change", (evt) => {
-      todoCounter.updateCompleted(evt.target.checked);
-    });
-
-  todoElement
-    .querySelector(".todo__delete-btn")
-    .addEventListener("click", () => {
-      const isCompleted = todoElement.querySelector(".todo__completed").checked;
-
-      if (isCompleted) {
-        todoCounter.updateCompleted(false);
-      }
-
-      todoCounter.updateTotal(false);
-    });
-
+ 
   todoListSection.addItem(todoElement);
+
+  
+  if (item.completed) {
+    todoCounter.updateCompleted(true);
+  }
 }
+
 
 const todoListSection = new Section({
   items: initialTodos,
@@ -47,9 +37,11 @@ const todoListSection = new Section({
 
 todoListSection.renderItems();
 
+
 const addTodoForm = document.forms["add-todo-form"];
 const addTodoValidator = new FormValidator(validationConfig, addTodoForm);
 addTodoValidator.enableValidation();
+
 
 const addTodoPopup = new PopupWithForm("#add-todo-popup", (formData) => {
   const dateInput = formData.date;
@@ -70,10 +62,16 @@ const addTodoPopup = new PopupWithForm("#add-todo-popup", (formData) => {
     completed: false,
   };
 
+  
   renderTodo(newTodo);
 
+  
   todoCounter.updateTotal(true);
 
+  
+  addTodoValidator.resetValidation();
+
+ 
   addTodoPopup.close();
 });
 

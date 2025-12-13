@@ -22,7 +22,6 @@ export default class PopupWithForm extends Popup {
     this._form.addEventListener("submit", (evt) => {
       evt.preventDefault();
 
-      
       this._submitHandler(this._getInputValues());
 
       
@@ -33,4 +32,5 @@ export default class PopupWithForm extends Popup {
   close() {
     super.close();
     
+  }
 }

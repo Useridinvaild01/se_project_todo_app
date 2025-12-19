@@ -10,22 +10,34 @@ import {
   todoTemplateSelector,
 } from "../utils/constants.js";
 
+
 const addTodoButton = document.querySelector(".button_action_add");
+
 
 const todoCounter = new TodoCounter(initialTodos, ".counter__text");
 
 
 function renderTodo(item) {
-  const todo = new Todo(item, todoTemplateSelector);
+  const todo = new Todo(
+    item,
+    todoTemplateSelector,
+
+    
+    (isChecked) => {
+      todoCounter.updateCompleted(isChecked);
+    },
+
+    
+    (wasChecked) => {
+      if (wasChecked) {
+        todoCounter.updateCompleted(false);
+      }
+      todoCounter.updateTotal(false);
+    }
+  );
+
   const todoElement = todo.getView();
-
- 
   todoListSection.addItem(todoElement);
-
-  
-  if (item.completed) {
-    todoCounter.updateCompleted(true);
-  }
 }
 
 
@@ -34,6 +46,7 @@ const todoListSection = new Section({
   renderer: renderTodo,
   containerSelector: ".todos__list",
 });
+
 
 todoListSection.renderItems();
 
@@ -62,18 +75,13 @@ const addTodoPopup = new PopupWithForm("#add-todo-popup", (formData) => {
     completed: false,
   };
 
-  
   renderTodo(newTodo);
-
-  
   todoCounter.updateTotal(true);
 
-  
   addTodoValidator.resetValidation();
-
- 
   addTodoPopup.close();
 });
+
 
 addTodoPopup.setEventListeners();
 

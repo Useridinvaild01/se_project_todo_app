@@ -1,7 +1,7 @@
 {
   "name": "se_project_todo-app",
   "version": "1.0.0",
-  "description": "Give a brief description of the project here. Feel free to give it a different name.",
+  "description": "Todo app project",
   "homepage": "https://github.com/Useridinvaild01/se_project_todo-app#readme",
   "bugs": {
     "url": "https://github.com/Useridinvaild01/se_project_todo-app/issues"
@@ -15,6 +15,16 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "dev": "webpack serve --mode development",
+    "start": "webpack serve --open",
+    "build": "webpack --mode production",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.4",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.0.3",
+    "webpack-dev-server": "^5.2.5"
   }
 }
